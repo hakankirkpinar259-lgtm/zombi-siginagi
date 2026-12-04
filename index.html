@@ -449,4 +449,15 @@ bH.onclick=()=>{if(role)return;if(MP.local)host();else go(MP.newCode(),'kur')};
 bJ.onclick=()=>{if(role)return;const c=inp.value.trim().toUpperCase();if(c.length!==5)return msg('5 karakterlik oda kodunu gir.','#ff6b6b');if(c===MP.code&&MP.rol==='katil')join(c);else go(c,'katil')};
 addEventListener('beforeunload',()=>{try{peer&&peer.destroy()}catch(e){}});
 if(MP.rol==='kur')host();else if(MP.rol==='katil')join(MP.code)})();
+  let gOn=false,gBeta=0,gGamma=0,gLastB=null,gLastG=null;
+const gyroBtn=document.getElementById('gyroBtn');
+function onGyroEv(e){if(typeof e.beta==='number'&&typeof e.gamma==='number'){gBeta=e.beta;gGamma=e.gamma;if(gLastB===null){gLastB=gBeta;gLastG=gGamma;}}}
+gyroBtn.onclick=async()=>{
+  if(gOn){gOn=false;gLastB=null;gLastG=null;removeEventListener('deviceorientation',onGyroEv);gyroBtn.textContent='JİRO: KAPALI';return;}
+  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+    const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')return;
+  }
+  gLastB=null;gLastG=null;gOn=true;addEventListener('deviceorientation',onGyroEv,{passive:true});
+  gyroBtn.textContent='JİRO: AÇIK';
+};
 </script></body></html>
